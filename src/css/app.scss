@@ -1,1 +1,53 @@
+@import 'style';
+@import 'colors';
+
 // app global css in SCSS form
+
+// Main colors
+$lep-color-main: #f89a2e;
+$lep-color-dark: #d37204;
+$lep-color-light: #f8b467;
+
+
+.bg-main {
+  background-color: $lep-color-main !important;
+}
+
+.bg-dark {
+  background-color: $lep-color-dark !important;
+}
+
+.bg-light {
+  background-color: $lep-color-light !important;
+}
+
+.scale1-1:hover {
+  transition:  0.5s;
+  transform: scale(1.1);
+
+}
+
+.notify-debug-trace {
+  background-color: #caf7b0 !important;
+    color: rgb(37, 33, 33) !important;
+}
+
+.notify-debug-info {
+  background-color: #9edbee !important;
+    color: rgb(37, 33, 33) !important;
+}
+
+.notify-debug-error {
+  background-color: #ee9e9e !important;
+    color: rgb(37, 33, 33) !important;
+}
+
+.notify-debug-warning {
+  background-color: #eedb9e !important;
+    color: rgb(37, 33, 33) !important;
+}
+
+.notify-debug {
+  background-color: #caf7b0 !important;
+    color: rgb(37, 33, 33) !important;
+}

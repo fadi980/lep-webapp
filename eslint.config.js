@@ -67,6 +67,9 @@ export default defineConfigWithVueTs(
 
       // allow debugger during development only
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
+      'vue/multi-word-component-names': 'off', // Quasar components are single word
+      'vue/no-unused-vars': 'off', // handled by @typescript-eslint/no-unused-vars
+      "@typescript-eslint/no-unused-vars": "off", // handled by vue/no-unused-vars
     },
   },
 

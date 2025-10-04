@@ -1,81 +1,93 @@
 <template>
-  <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
-      <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
+  <!--
+  <q-layout view="hHh Lhr lFf" class="bg-white">-->
+  <q-layout view="hHh Lpr lFf" class="shadow-2 rounded-borders">
+    <AppHeader />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+    <!-- Left Drawer -->
+    <q-drawer v-model="leftDrawerOpen" side="left" bordered :width="sidebarWidth" class="bg-white">
+      <q-list padding class="menu-list">
+        <q-item-label header>menu</q-item-label>
+        <q-item clickable v-for="link in merchantLinks" :key="link.title" @click="navigate(link.name)">
+          <q-item-section>{{link.i18nKey}}</q-item-section>
+        </q-item>
 
-        <div>Quasar v{{ $q.version }}</div>
-      </q-toolbar>
-    </q-header>
+        <q-separator class="q-my-sm" />
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <q-list>
-        <q-item-label header> Essential Links </q-item-label>
-
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
+        <q-item-label header>menu</q-item-label>
+        <q-item clickable v-for="link in customerLinks" :key="link.title" @click="navigate(link.name)">
+          <q-item-section>{{ link.i18nKey }}</q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
-    <q-page-container>
-      <router-view />
+    <!-- Right Drawer -->
+    <q-drawer v-model="rightDrawerOpen" side="right" bordered :width="sidebarWidth" class="bg-white">
+      <q-list padding>
+        <q-item-label header>quickActions</q-item-label>
+        <q-item clickable>
+          <q-item-section>newStore</q-item-section>
+        </q-item>
+        <q-item clickable>
+          <q-item-section>addProduct</q-item-section>
+        </q-item>
+        <q-item clickable>
+          <q-item-section>viewReports</q-item-section>
+        </q-item>
+      </q-list>
+    </q-drawer>
+    <!-- Page Content -->
+    <q-page-container class="bg-grey-1">
+      <q-page>
+        <router-view />
+      </q-page>
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import EssentialLink, { type EssentialLinkProps } from 'components/EssentialLink.vue';
+import { useRouter } from 'vue-router'
+import AppHeader from './AppHeader.vue';
 
-const linksList: EssentialLinkProps[] = [
-  {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
-  },
-  {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
-  },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
-  },
-];
+const router = useRouter()
+const sidebarWidth = ref(Math.floor(window.innerWidth * 0.12))
+const merchantLinks = [
+  { title: 'Dashboard', name: 'dashboard', i18nKey: 'dashboard' },
+  { title: 'Store Management', name: 'stores', i18nKey: 'storeManagement' },
+  { title: 'User Management', name: 'users', i18nKey: 'userManagement' },
+  { title: 'Reports', name: 'reports', i18nKey: 'reports' }
+]
 
-const leftDrawerOpen = ref(false);
+const customerLinks = [
+  { title: 'Browse Stores', name: 'browseStores', i18nKey: 'browseStores' },
+  { title: 'My Cart', name: 'cart', i18nKey: 'cart' },
+  { title: 'Order History', name: 'orders', i18nKey: 'orderHistory' }
+]
+
+const leftDrawerOpen = ref(true);
+const rightDrawerOpen = ref(true);
+
+// === Methods ===
+function navigate(linkName: string) {
+  void router.push(linkName)
+}
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value;
 }
 </script>
+
+
+<style lang="sass" scoped>
+.menu-list a
+  text-decoration: none
+  color: inherit
+
+.content-wrapper
+  margin-left: 5%
+  margin-right: 5%
+  padding: 0 2rem
+  height: calc(100vh - 8vh)
+  overflow-y: auto
+</style>

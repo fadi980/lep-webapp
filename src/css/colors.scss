@@ -1,0 +1,182 @@
+$lep-color-imperial1: #F3A5A5;
+$lep-color-imperial2: #EF8181;
+$lep-color-imperial3: #EC6F6F;
+$lep-color-imperial4: #EA5D5D;
+$lep-color-imperial5: #E74343;
+$lep-color-imperial6: #E32626;
+$lep-color-imperial7: #B51717;
+$lep-color-imperial8: #7E1010;
+$lep-color-imperial9: #480909;
+$lep-color-imperial10: #240404;
+
+$lep-color-tangelo1: #FB9874;
+$lep-color-tangelo2: #FA8A61;
+$lep-color-tangelo3: #F97B4D;
+$lep-color-tangelo4: #F96C39;
+$lep-color-tangelo5: #F85E25;
+$lep-color-tangelo6: #F74808;
+$lep-color-tangelo7: #C63906;
+$lep-color-tangelo8: #8B2804;
+$lep-color-tangelo9: #4F1702;
+$lep-color-tangelo10: #280B01;
+
+$lep-color-purpureus1: #CEA0E3;
+$lep-color-purpureus2: #BE81DA;
+$lep-color-purpureus3: #B671D6;
+$lep-color-purpureus4: #AE61D1;
+$lep-color-purpureus5: #A551CD;
+$lep-color-purpureus6: #9D41C8;
+$lep-color-purpureus7: #9437BF;
+$lep-color-purpureus8: #6E298E;
+$lep-color-purpureus9: #4A1C5F;
+$lep-color-purpureus10: #250E2F;
+
+$lep-color-turquoise1: #81DACB;
+$lep-color-turquoise2: #71D6C5;
+$lep-color-turquoise3: #61D1BE;
+$lep-color-turquoise4: #51CDB8;
+$lep-color-turquoise5: #41C8B1;
+$lep-color-turquoise6: #37BFA9;
+$lep-color-turquoise7: #2E9E8B;
+$lep-color-turquoise8: #257E70;
+$lep-color-turquoise9: #1C5F54;
+$lep-color-turquoise10: #0E2F2A;
+
+$lep-color-carrot1: #F8CFA0;
+$lep-color-carrot2: #F7C58D;
+$lep-color-carrot3: #F6BC79;
+$lep-color-carrot4: #F4B266;
+$lep-color-carrot5: #F3A953;
+$lep-color-carrot6: #F19834;
+$lep-color-carrot7: #E58110;
+$lep-color-carrot8: #BF6C0D;
+$lep-color-carrot9: #99560B;
+$lep-color-carrot10: #5F3607;
+
+$lep-color-mint1: #81DAB6;
+$lep-color-mint2: #71D6AD;
+$lep-color-mint3: #61D1A4;
+$lep-color-mint4: #51CD9B;
+$lep-color-mint5: #41C892;
+$lep-color-mint6: #37BE88;
+$lep-color-mint7: #30A778;
+$lep-color-mint8: #257E5B;
+$lep-color-mint9: #174F39;
+$lep-color-mint10: #092017;
+
+$lep-color-midnight1: #DDF4F9;
+$lep-color-midnight2: #BAE9F2;
+$lep-color-midnight3: #98DEEC;
+$lep-color-midnight4: #75D3E6;
+$lep-color-midnight5: #53C8DF;
+$lep-color-midnight6: #30BDD9;
+$lep-color-midnight7: #23A4BE;
+$lep-color-midnight8: #1C869B;
+$lep-color-midnight9: #16697A;
+$lep-color-midnight10: #135967;
+$lep-color-midnight11: #104A56;
+$lep-color-midnight12: #0D3C45;
+$lep-color-midnight13: #061E22;
+
+
+$colors-mint: (
+    #81DAB6 #71D6AD #61D1A4 #51CD9B #41C892 #37BE88 #30A778 #257E5B #174F39 #092017
+);
+
+$colors-tangelo: (
+    #FB9874 #FA8A61 #F97B4D #F96C39 #F85E25 #F74808 #C63906 #8B2804 #4F1702 #280B01
+);
+
+$colors-carrot: (
+    #F8CFA0 #F7C58D #F6BC79 #F4B266 #F3A953 #F19834 #E58110 #BF6C0D #99560B #5F3607
+);
+
+$colors-imperial: (
+    #F3A5A5 #EF8181 #EC6F6F #EA5D5D #E74343 #E32626 #B51717 #7E1010 #480909 #240404
+);
+
+$colors-purpureus: (
+    #CEA0E3 #BE81DA #B671D6 #AE61D1 #A551CD #9D41C8 #9437BF #6E298E #4A1C5F #250E2F
+);
+
+$colors-turquoise: (
+    #81DACB #71D6C5 #61D1BE #51CDB8 #41C8B1 #37BFA9 #2E9E8B #257E70 #1C5F54 #0E2F2A
+);
+
+$colors-midnight: (
+    #DDF4F9 #BAE9F2 #98DEEC #75D3E6 #53C8DF #30BDD9 #23A4BE #1C869B #16697A #135967 #104A56 #0D3C45 #061E22
+);
+$color-types: (
+    lep-mint: $colors-mint,
+    lep-tangelo: $colors-tangelo,
+    lep-carrot: $colors-carrot,
+    lep-imperial: $colors-imperial,
+    lep-purpureus: $colors-purpureus,
+    lep-turquoise: $colors-turquoise,
+    lep-midnight: $colors-midnight
+);
+
+@each $type, $colors in $color-types {
+    @for $i from 1 through length($colors) {
+        .bg-#{$type}#{$i} {
+            background-color: nth($colors, $i);
+        }
+
+        .text-#{$type}#{$i} {
+            color: nth($colors, $i);
+        }
+
+        .border-#{$type}#{$i} {
+            border-color: nth($colors, $i);
+        }
+
+        .color-#{$type}#{$i} {
+            color: nth($colors, $i);
+        }
+    }
+}
+
+// Primary Colors
+$lep-color-primary1:  $lep-color-midnight1;
+$lep-color-primary2:  $lep-color-midnight2;
+$lep-color-primary3:  $lep-color-midnight3;
+$lep-color-primary4:  $lep-color-midnight4;
+$lep-color-primary5:  $lep-color-midnight5;
+$lep-color-primary6:  $lep-color-midnight6;
+$lep-color-primary7:  $lep-color-midnight7;
+$lep-color-primary8:  $lep-color-midnight8;
+$lep-color-primary9:  $lep-color-midnight9;
+$lep-color-primary10: $lep-color-midnight10;
+
+
+// Secondary Colors
+$lep-color-secondary1:  $lep-color-midnight1;
+$lep-color-secondary2:  $lep-color-midnight2;
+$lep-color-secondary3:  $lep-color-midnight3;
+$lep-color-secondary4:  $lep-color-midnight4;
+$lep-color-secondary5:  $lep-color-midnight5;
+$lep-color-secondary6:  $lep-color-midnight6;
+$lep-color-secondary7:  $lep-color-midnight7;
+$lep-color-secondary8:  $lep-color-midnight8;
+$lep-color-secondary9:  $lep-color-midnight9;
+$lep-color-secondary10: $lep-color-midnight10;
+
+
+// Tertiary Colors
+$lep-color-tertiary1: $lep-color-purpureus1;
+$lep-color-tertiary2: $lep-color-purpureus2;
+$lep-color-tertiary3: $lep-color-purpureus3;
+$lep-color-tertiary4: $lep-color-purpureus4;
+$lep-color-tertiary5: $lep-color-purpureus5;
+$lep-color-tertiary6: $lep-color-purpureus6;
+$lep-color-tertiary7: $lep-color-purpureus7;
+$lep-color-tertiary8: $lep-color-purpureus8;
+$lep-color-tertiary9: $lep-color-purpureus9;
+$lep-color-tertiary10: $lep-color-purpureus10;
+
+
+// Positive Color
+$lep-color-positive: $lep-color-mint8;
+
+// Negative Color
+$lep-color-negative: $lep-color-imperial2;
